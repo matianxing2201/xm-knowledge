@@ -14,12 +14,12 @@ tags:
 
 ```tree
 - name: 上架发布
-  href: /xm-knowledge/app/上架发布/
+  href: /app/上架发布/
   children:
     - name: iOS 应用上架
-      href: /xm-knowledge/app/上架发布/iOS-应用上架
+      href: /app/上架发布/iOS-应用上架
     - name: Android 应用上架
-      href: /xm-knowledge/app/上架发布/Android-应用上架
+      href: /app/上架发布/Android-应用上架
 - name: Flutter 离线推送接入与实现
-  href: /xm-knowledge/app/Flutter-离线推送接入与实现
+  href: /app/Flutter-离线推送接入与实现
 ```

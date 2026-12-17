@@ -590,6 +590,7 @@ const config = withMermaid(
               text: "App 开发",
               items: [
                 { text: "概览", link: "/app/" },
+                { text: "Flutter 离线推送", link: "/app/Flutter-离线推送接入与实现" },
                 {
                   text: "上架发布",
                   collapsed: false,

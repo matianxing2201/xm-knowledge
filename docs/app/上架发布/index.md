@@ -14,7 +14,7 @@ tags:
 
 ```tree
 - name: iOS 应用上架
-  href: /xm-knowledge/app/上架发布/iOS-应用上架
+  href: /app/上架发布/iOS-应用上架
 - name: Android 应用上架
-  href: /xm-knowledge/app/上架发布/Android-应用上架
+  href: /app/上架发布/Android-应用上架
 ```

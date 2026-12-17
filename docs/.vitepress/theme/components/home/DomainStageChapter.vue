@@ -5,7 +5,7 @@ import { withBase } from 'vitepress'
 import { useDomains } from '../../composables/useDomains'
 import type { DomainStat } from '../../composables/useDomains'
 
-type DomainName = DomainStat['name']
+type DomainName = Exclude<DomainStat['name'], 'App'>
 
 const DOMAIN_COPY: Record<DomainName, { h2: string; narrative: string }> = {
   Java: { h2: 'Java,后端的起点。', narrative: 'Spring · JVM · 并发,记录真实工程里踩过的坑。' },

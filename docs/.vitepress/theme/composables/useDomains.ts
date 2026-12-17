@@ -3,7 +3,7 @@ import { useArticles } from './useArticles'
 import type { Post } from '../posts.data.ts'
 
 export interface DomainStat {
-  name: 'AI' | 'Java' | 'Go' | 'Web'
+  name: 'AI' | 'Java' | 'Go' | 'Web' | 'App'
   icon: string
   link: string
   accent: string
@@ -20,6 +20,7 @@ const DOMAIN_META: Omit<DomainStat, 'articleCount' | 'lastUpdated' | 'hotTags'>[
   { name: 'Java', icon: 'mdi:coffee',           link: '/java/', accent: '#ED8B00', desc: 'Spring · JVM · 并发' },
   { name: 'Go',   icon: 'mdi:language-go',      link: '/go/',   accent: '#00ADD8', desc: 'Goroutine · Channel · Web' },
   { name: 'Web',  icon: 'mdi:web',              link: '/web/',  accent: '#3B82F6', desc: 'Vue · React · TypeScript' },
+  { name: 'App',  icon: 'mdi:cellphone',         link: '/app/',  accent: '#039782', desc: 'Flutter · Android · iOS' },
 ]
 
 function topTags(posts: Post[], limit = 3): string[] {

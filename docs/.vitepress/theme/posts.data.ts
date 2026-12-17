@@ -6,7 +6,7 @@ export interface Post {
   lastUpdated: string
   tags: string[]
   url: string
-  category: 'AI' | 'Java' | 'Go' | 'Web' | 'Docker'
+  category: 'AI' | 'Java' | 'Go' | 'Web' | 'Docker' | 'App'
   words: number
   readingTime: number
   excerpt: string
@@ -18,6 +18,7 @@ const CATEGORY_MAP: Record<string, Post['category']> = {
   go: 'Go',
   web: 'Web',
   docker: 'Docker',
+  app: 'App',
 }
 
 function stripFrontmatter(src: string): string {

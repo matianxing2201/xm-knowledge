@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
-import { useData } from 'vitepress'
+import { useData, withBase } from 'vitepress'
 
 const { isDark } = useData()
 const mobileOpen = ref(false)
@@ -8,6 +8,7 @@ const mobileOpen = ref(false)
 const links = [
   { label: '文章', href: '#articles' },
   { label: '项目', href: '#projects' },
+  { label: 'App', href: withBase('/app/') },
   { label: '关于', href: '#about' },
 ]
 
