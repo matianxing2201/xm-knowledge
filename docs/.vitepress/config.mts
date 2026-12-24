@@ -458,6 +458,16 @@ const config = withMermaid(
                       text: "企业级助手 Agent：RAG 检索增强 + 三层记忆",
                       link: "/ai/AI-Agent/Agent基础/企业级助手Agent-RAG检索增强与三层记忆实现",
                     },
+                    {
+                      text: "Agent Harness",
+                      collapsed: true,
+                      items: [
+                        {
+                          text: "概念与组成",
+                          link: "/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-概念与组成",
+                        },
+                      ],
+                    },
                   ],
                 },
                 {

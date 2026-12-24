@@ -26,6 +26,10 @@ title: AI Agent
       href: /xm-knowledge/ai/AI-Agent/Agent基础/请求参数校验-从手写if到Pydantic模型
     - name: 企业级助手Agent-RAG检索增强与三层记忆实现
       href: /xm-knowledge/ai/AI-Agent/Agent基础/企业级助手Agent-RAG检索增强与三层记忆实现
+    - name: Agent Harness
+      children:
+        - name: 概念与组成
+          href: /xm-knowledge/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-概念与组成
 - name: Ollama 本地模型服务
   children:
     - name: Ollama 环境安装
