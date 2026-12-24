@@ -4,6 +4,8 @@
 
 作者：[Matianxing](https://github.com/matianxing2201)（[@matianxing2201](https://github.com/matianxing2201)）
 
+代码仓库：[GitHub](https://github.com/matianxing2201/xm-knowledge) · [Gitee 镜像](https://gitee.com/mtx0706/xm-knowledge)
+
 ## 技术栈
 
 - **站点框架**：[VitePress](https://vitepress.dev/) 1.6.4 + Vue 3.5
@@ -18,11 +20,11 @@
 
 ## 首页与功能
 
-首页围绕文章发现和作者介绍设计，包含精选文章、主题入口、搜索与明暗主题切换。顶部导航提供「文章 / 项目 / 关于」三个入口；「关于」区域链接到作者的 [GitHub 个人主页](https://github.com/matianxing2201)，并单独提供 [XM Knowledge 项目仓库](https://github.com/matianxing2201/xm-knowledge)。
+首页围绕文章发现和作者介绍设计，包含精选文章、主题入口、搜索与明暗主题切换，并适配大屏和移动端布局。顶部导航提供「文章 / 项目 / 关于」三个入口；「关于」区域链接到作者的 [GitHub 个人主页](https://github.com/matianxing2201)，并提供项目仓库入口。
 
 | 功能 | 说明 |
 | --- | --- |
-| 内容首页 | 展示精选文章、主题入口与作者信息 |
+| 内容首页 | 展示精选文章、主题入口与作者信息，适配大屏和移动端 |
 | 搜索与主题 | 提供全文搜索和明暗主题切换 |
 | 文章归档 | 按年月浏览文章 |
 | 标签系统 | 浏览标签并筛选文章 |
@@ -48,11 +50,13 @@ xm-knowledge/
 │   │           ├── ArchivePage.vue        # 文章归档
 │   │           ├── TagsPage.vue           # 标签页
 │   │           └── GiscusComments.vue     # 评论组件
-│   ├── ai/                               # AI 相关内容
+│   ├── ai/                               # AI Agent、Ollama 与 Agent Harness 等内容
 │   ├── app/                              # 应用开发与发布
 │   ├── docker/                           # Docker 内容
 │   ├── go/                               # Go 内容
 │   ├── java/                             # Java 内容
+│   ├── public/
+│   │   └── images/                       # 文章配图与操作截图
 │   ├── web/                              # Web 与前端内容
 │   ├── archive.md                        # 归档页
 │   └── tags.md                           # 标签页
@@ -65,8 +69,8 @@ xm-knowledge/
 
 ### 环境要求
 
-- Node.js >= 18
-- pnpm >= 8
+- Node.js 24
+- pnpm 11.25.0
 
 ### 安装依赖
 
@@ -99,4 +103,4 @@ pnpm check docs/java/your-article.md
 
 ## 部署
 
-推送到 `main` 分支后，GitHub Actions 自动构建并部署到 GitHub Pages。
+推送到 `main` 分支后，GitHub Actions 自动构建并部署到 GitHub Pages。GitHub 是主仓库，Gitee 用作代码同步镜像；镜像同步和站点部署是两条独立流程。
