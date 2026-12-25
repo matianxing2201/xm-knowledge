@@ -466,6 +466,10 @@ const config = withMermaid(
                           text: "概念与组成",
                           link: "/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-概念与组成",
                         },
+                        {
+                          text: "模型适配与工具调用",
+                          link: "/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-模型适配与工具调用",
+                        },
                       ],
                     },
                   ],
