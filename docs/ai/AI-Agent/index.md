@@ -32,6 +32,8 @@ title: AI Agent
           href: /xm-knowledge/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-概念与组成
         - name: 模型适配与工具调用
           href: /xm-knowledge/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-模型适配与工具调用
+        - name: 沙箱概念与边界
+          href: /xm-knowledge/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-沙箱概念与边界
 - name: Ollama 本地模型服务
   children:
     - name: Ollama 环境安装

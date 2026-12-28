@@ -470,6 +470,10 @@ const config = withMermaid(
                           text: "模型适配与工具调用",
                           link: "/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-模型适配与工具调用",
                         },
+                        {
+                          text: "沙箱概念与边界",
+                          link: "/ai/AI-Agent/Agent基础/Agent%20Harness/Agent-Harness-沙箱概念与边界",
+                        },
                       ],
                     },
                   ],
