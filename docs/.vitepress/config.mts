@@ -136,6 +136,10 @@ const config = withMermaid(
               text: "域名、反向代理与 HTTPS",
               link: "/docker/Docker-06-域名反向代理与HTTPS",
             },
+            {
+              text: "Authentik 部署与 Wisp-admin 单点登录",
+              link: "/docker/Authentik-部署与Wisp-admin-SSO整合复盘",
+            },
           ],
           "/web/vue/": [
             {
