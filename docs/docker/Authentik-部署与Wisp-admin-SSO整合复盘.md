@@ -420,11 +420,6 @@ im-admin/target/im-admin-1.0.0-SNAPSHOT.jar
 2. 未绑定的 Authentik 身份不会自动创建 Wisp 管理员，第一次关联需要原管理员登录。
 3. 自动跳转偏好保存在浏览器本地；换浏览器或清站点数据后需要重新触发一次 Authentik 登录。
 
-## 截图存档
-
-目前能从本机临时附件目录取回的 16 张 Authentik 向导、Provider、回调 URI、门户环境和 Spring 配置截图，已放到 `docs/public/images/docker/authentik/`，并在对应段落中说明。
-
-证书详情的两张截图、Authentik 初始应用列表为空的截图、PostgreSQL 初始化成功的终端截图在本机临时目录中已经找不到。对应文字结论仍记录在上文，没有重画或伪造图片。
 
 ## 参考资料
 
