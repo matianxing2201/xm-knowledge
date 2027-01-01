@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, computed, onMounted, onUnmounted, nextTick, watch } from 'vue'
-import { useArticles } from '../../composables/useArticles'
+import type { Post } from '../../posts.data'
 import { withBase } from 'vitepress'
 import { motion } from 'motion-v'
 
@@ -10,12 +10,12 @@ const show = ref(false)
 const query = ref('')
 const inputRef = ref<HTMLInputElement | null>(null)
 const selectedIndex = ref(0)
-const articles = useArticles()
+const props = defineProps<{ articles: Post[] }>()
 
 const results = computed(() => {
   const q = query.value.trim().toLowerCase()
   if (!q) return []
-  return articles.value
+  return props.articles
     .filter((p) => {
       const text = `${p.title} ${p.tags.join(' ')} ${p.category}`.toLowerCase()
       return text.includes(q)
@@ -83,10 +83,10 @@ onUnmounted(() => {
 <template>
   <Teleport to="body">
     <Transition name="search-fade">
-      <div v-if="show" class="fixed inset-0 z-[100] flex items-start justify-center pt-[15vh]" @click="close">
+      <div v-if="show" class="search-overlay fixed inset-0 z-[100] flex items-start justify-center pt-[15vh]" @click="close">
         <div class="absolute inset-0 bg-black/30 backdrop-blur-sm" />
         <MotionDiv
-          class="relative w-full max-w-[640px] mx-4 rounded-[var(--radius-card)] border border-border bg-card shadow-modal overflow-hidden"
+          class="note-search relative w-full max-w-[640px] mx-4 rounded-[var(--radius-card)] border border-border bg-card shadow-modal overflow-hidden"
           :initial="{ opacity: 0, y: -16, scale: 0.98 }"
           :animate="{ opacity: 1, y: 0, scale: 1 }"
           :transition="{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }"
@@ -101,8 +101,8 @@ onUnmounted(() => {
               ref="inputRef"
               v-model="query"
               type="text"
-              placeholder="Search notes, tags, domains..."
-              class="flex-1 bg-transparent text-[16px] text-text placeholder:text-text-secondary outline-none font-body"
+              placeholder="搜索笔记、标签或专题…"
+              class="min-w-0 flex-1 bg-transparent text-[16px] text-text placeholder:text-text-secondary outline-none font-body"
               @keydown="onKeydown"
             >
             <button class="px-2 py-1 rounded text-[11px] font-code text-text-secondary border border-border hover:text-text hover:border-primary/40 transition-colors" @click="close">
@@ -111,7 +111,7 @@ onUnmounted(() => {
           </div>
 
           <!-- Results -->
-          <div class="max-h-[420px] overflow-y-auto py-2" @mousemove="selectedIndex = -1">
+          <div class="max-h-[min(420px,54svh)] overflow-y-auto py-2">
             <template v-if="results.length">
               <a
                 v-for="(post, i) in results"
@@ -125,9 +125,9 @@ onUnmounted(() => {
                   <span class="text-[11px] font-code px-1.5 py-0.5 rounded bg-primary/10 text-primary">{{ post.category }}</span>
                   <span class="text-[13px] font-semibold text-text font-body" v-html="highlight(post.title, query)" />
                 </div>
-                <div class="flex items-center gap-3 text-[12px] text-text-secondary font-code mt-1">
-                  <span>{{ post.date }}</span>
-                  <span>{{ post.readingTime }} min read</span>
+                <div class="flex items-center gap-3 text-[12px] text-text-secondary font-code mt-1 whitespace-nowrap">
+                  <span>{{ post.date.slice(0,10) }}</span>
+                  <span>{{ post.readingTime }} 分钟阅读</span>
                   <span v-if="post.tags.length" class="truncate">{{ post.tags.slice(0, 4).join(' · ') }}</span>
                 </div>
               </a>
@@ -144,12 +144,12 @@ onUnmounted(() => {
 
           <!-- Footer -->
           <div class="flex items-center justify-between px-4 h-9 border-t border-border bg-surface/50 text-[11px] text-text-secondary font-code">
-            <span>{{ articles.length }} notes indexed</span>
+            <span>{{ articles.length }} 篇笔记</span>
             <span class="flex items-center gap-1">
               <kbd class="px-1 rounded border border-border">↑↓</kbd>
-              <span>navigate</span>
+              <span>移动</span>
               <kbd class="px-1 rounded border border-border ml-2">↵</kbd>
-              <span>select</span>
+              <span>打开</span>
             </span>
           </div>
         </MotionDiv>
@@ -159,6 +159,31 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.search-overlay {
+  --color-card: var(--vp-c-bg);
+  --color-text: var(--vp-c-text-1);
+  --color-text-secondary: var(--vp-c-text-2);
+  --color-surface: var(--vp-c-bg-soft);
+  --color-border: var(--vp-c-divider);
+  --color-primary: var(--vp-c-brand-1);
+  color: var(--vp-c-text-1);
+}
+.search-overlay :deep(.note-search) {
+  background: var(--vp-c-bg);
+  border-radius: 16px;
+}
+.search-overlay input, .search-overlay a, .search-overlay .text-text {
+  color: var(--vp-c-text-1);
+}
+.search-overlay .text-primary, .search-overlay :deep(mark) {
+  color: var(--vp-c-brand-1);
+}
+.search-overlay .bg-surface\/50 {
+  background: var(--vp-c-bg-soft);
+}
+.search-overlay input::placeholder, .search-overlay button, .search-overlay .text-text-secondary {
+  color: var(--vp-c-text-2);
+}
 .search-fade-enter-active,
 .search-fade-leave-active {
   transition: opacity 0.2s ease;

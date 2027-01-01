@@ -11,12 +11,14 @@
     "check": "node scripts/check-article.mjs"
   },
   "devDependencies": {
+    "@types/three": "0.187.0",
     "vitepress": "^1.6.4",
     "vitepress-plugin-folder-tree": "^1.2.1",
     "vitepress-plugin-rss": "^0.4.4",
     "vue": "^3.5.39"
   },
   "dependencies": {
+    "@fontsource-variable/funnel-display": "5.3.1",
     "@iconify/vue": "^5.0.1",
     "@tailwindcss/vite": "^4.3.2",
     "@vueuse/core": "^14.3.0",
@@ -24,6 +26,7 @@
     "mermaid": "^11.16.0",
     "motion-v": "^2.3.0",
     "tailwindcss": "^4.3.2",
+    "three": "0.187.0",
     "vitepress-component-medium-zoom": "^1.1.1",
     "vitepress-plugin-mermaid": "^2.0.17"
   }

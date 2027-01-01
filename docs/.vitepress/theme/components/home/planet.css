@@ -1,0 +1,341 @@
+.chapter {
+  position: absolute;
+  z-index: 2;
+  top: 20vh;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s 0.6s;
+}
+.chapter[data-active='true'] {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.chapter[data-layout='left'] {
+  left: 61.5vw;
+}
+.chapter[data-layout='right'] {
+  right: 32px;
+  text-align: right;
+}
+.label {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.title {
+  margin-top: 12px;
+  font-size: min(8vw, 15.4vh);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  -webkit-text-stroke: 0.009em;
+}
+.line {
+  display: block;
+  white-space: nowrap;
+}
+.text {
+  margin-top: 26px;
+  max-width: 355px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.7;
+  letter-spacing: -0.015em;
+}
+.chapter[data-layout='right'] .text {
+  margin-left: auto;
+}
+
+/* one chapter in pieces round the planet */
+.chapter[data-layout='split'] {
+  inset: 0;
+}
+.chapter[data-layout='split'] .label {
+  position: absolute;
+  top: 20vh;
+  right: 32px;
+}
+.chapter[data-layout='split'] .title {
+  margin: 0;
+}
+.chapter[data-layout='split'] .line {
+  position: absolute;
+  top: calc(20vh + 36px);
+  right: 32px;
+}
+.chapter[data-layout='split'] .line + .line {
+  inset: auto auto 40px 32px;
+}
+.chapter[data-layout='split'] .text {
+  position: absolute;
+  top: 14vh;
+  left: 32px;
+  margin: 0;
+  max-width: 270px;
+}
+.again {
+  position: absolute;
+  right: 100px;
+  bottom: 48px;
+  height: 58px;
+  padding: 0 34px;
+  border-radius: 99px;
+  background: var(--color-ink);
+  color: var(--color-foam);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  pointer-events: auto;
+}
+
+/* words come into focus one after another */
+.word,
+.label,
+.text,
+.again {
+  opacity: 0;
+  filter: blur(14px);
+  transition:
+    opacity 0.4s ease,
+    filter 0.4s ease,
+    background-color 0.3s;
+}
+.word {
+  display: inline-block;
+}
+[data-active='true'] :is(.word, .label, .text, .again) {
+  opacity: 1;
+  filter: none;
+  transition-duration: 0.75s, 0.75s, 0.3s;
+  transition-delay: 0.25s, 0.25s, 0s;
+}
+[data-active='true'] .word {
+  transition-delay: calc(0.35s + var(--i) * 0.11s);
+}
+[data-active='true'] :is(.text, .again) {
+  transition-delay: 0.85s, 0.85s, 0s;
+}
+
+.dots {
+  position: absolute;
+  z-index: 3;
+  right: 36px;
+  bottom: 60px;
+  display: grid;
+}
+.dots button {
+  display: grid;
+  width: 28px;
+  height: 36px;
+  place-items: center;
+}
+.dots button::before {
+  content: '';
+  width: 13px;
+  height: 13px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: 50%;
+  transition: box-shadow 0.35s;
+}
+.dots button[aria-current]::before {
+  box-shadow:
+    inset 0 0 0 2px var(--color-sky-low),
+    inset 0 0 0 9px var(--color-ink);
+}
+
+.track {
+  --color-ink: #0d2b30;
+  --color-foam: #fffaf0;
+  --color-sky-low: #ffeebd;
+  font-family: 'Funnel Display Variable', var(--font-body);
+  height: 620vh;
+  background: #ffb31a;
+  color: var(--color-ink);
+}
+.sky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: linear-gradient(#ffb31a, #ffcf5c 48%, #ffeebd);
+}
+.stage {
+  position: absolute;
+  inset: 0;
+}
+.stage :deep(canvas) {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+.stage.fallback :deep(canvas) {
+  display: none;
+}
+.poster,
+.poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+[data-ready='true'] .stage :deep(canvas) {
+  opacity: 1;
+}
+.word {
+  white-space: pre;
+}
+.chapter[data-layout='right'] .title {
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+}
+.text a,
+.step button {
+  display: inline-flex;
+  align-items: center;
+  pointer-events: auto;
+  gap: 8px;
+  font-weight: 650;
+}
+.text a {
+  margin: 18px 9px 0 0;
+  border-radius: 32px;
+  padding: 10px 20px;
+  background: var(--color-ink);
+  color: var(--color-foam);
+  text-decoration: none;
+  font-size: 15px;
+}
+.chapter[data-layout='right'] .text a {
+  margin: 18px 0 0 9px;
+}
+.text a:hover,
+.again:hover {
+  background: #17565a;
+}
+.step {
+  position: absolute;
+  bottom: 34px;
+  left: 34px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.step span,
+.step svg {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  border: 1px solid;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+}
+.step svg {
+  padding: 8px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linejoin: round;
+}
+.step button:hover :is(span, svg) {
+  background: #ffffff54;
+}
+@media (max-width: 900px), (max-aspect-ratio: 1) {
+  .chapter {
+    top: max(68px, 10svh);
+  }
+  .chapter[data-layout='left'] {
+    left: 5vw;
+  }
+  .chapter[data-layout='right'] {
+    right: 5vw;
+  }
+  .title {
+    font-size: min(13.8vw, 8.1svh);
+  }
+  .text {
+    margin-top: 12px;
+    max-width: 90vw;
+    font-size: 14px;
+  }
+  .text a,
+  .chapter[data-layout='right'] .text a {
+    margin-top: 10px;
+    font-size: 13px;
+    padding: 7px 14px;
+  }
+  .label {
+    font-size: 13px;
+  }
+  .chapter[data-layout='split'] .label {
+    top: 11svh;
+    right: 5vw;
+  }
+  .chapter[data-layout='split'] .line {
+    top: calc(11svh + 30px);
+    right: 5vw;
+  }
+  .chapter[data-layout='split'] .line + .line {
+    inset: auto auto 88px 5vw;
+  }
+  .chapter[data-layout='split'] .text {
+    inset: calc(20svh + 40px) 5vw auto auto;
+    text-align: right;
+  }
+  .again {
+    right: auto;
+    left: 5vw;
+    bottom: 24px;
+    height: 44px;
+    padding: 0 22px;
+    font-size: 15px;
+  }
+  .dots {
+    right: 12px;
+    bottom: 20px;
+  }
+  .step {
+    bottom: 22px;
+    left: 5vw;
+    font-size: 13px;
+  }
+}
+@media (max-height: 620px) and (orientation: landscape) {
+  .chapter[data-layout='left'] {
+    left: 63vw;
+    top: 22vh;
+  }
+  .title {
+    font-size: 10vh;
+  }
+  .text {
+    font-size: 13px;
+    max-width: 32vw;
+    margin-top: 6px;
+  }
+  .dots {
+    right: 6px;
+    bottom: 4px;
+  }
+  .dots button {
+    height: 24px;
+  }
+  .step {
+    bottom: 10px;
+    left: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    height: 400vh;
+  }
+  .track *,
+  .stage :deep(canvas),
+  .dots button:before {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
